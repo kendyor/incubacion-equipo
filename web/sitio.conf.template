@@ -17,5 +17,13 @@ server {
         proxy_pass ${API_URL};
         proxy_ssl_server_name on;
         proxy_set_header Host $proxy_host;
+        # En AWS la API responde con cabeceras reservadas de Lambda; si se reenvían, la URL del frontend da 502
+        proxy_hide_header x-amzn-requestid;
+        proxy_hide_header x-amzn-trace-id;
+        proxy_hide_header x-amzn-remapped-content-length;
+        proxy_hide_header x-amzn-remapped-server;
+        proxy_hide_header x-amzn-remapped-date;
+        proxy_hide_header x-amzn-remapped-connection;
+        proxy_hide_header x-amz-apigw-id;
     }
 }
